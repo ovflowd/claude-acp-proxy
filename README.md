@@ -82,11 +82,11 @@ has the details.
 
 ## Compatibility
 
-| Part    | Status                                                                                  |
-| ------- | --------------------------------------------------------------------------------------- |
-| Adapter | Pinned to `0.99.1` in [`package.json`](package.json). A workflow proposes each release. |
-| Node    | CI runs 22, 24 and 26 on Linux and macOS. Windows is untested.                          |
-| Editors | Developed with Zed. Any editor that speaks ACP over stdio should work, but untried.     |
+| Part    | Status                                                                                   |
+| ------- | ---------------------------------------------------------------------------------------- |
+| Adapter | Pinned to `0.117.1` in [`package.json`](package.json). A workflow proposes each release. |
+| Node    | CI runs 22, 24 and 26 on Linux and macOS. Windows is untested.                           |
+| Editors | Developed with Zed. Any editor that speaks ACP over stdio should work, but untried.      |
 
 The proxy relies on two things that are not public API: the SDK's `enableRemoteControl` method and
 Claude Code's transcript format. [docs/upgrading.md](docs/upgrading.md) covers updates, and what to

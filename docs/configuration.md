@@ -68,6 +68,6 @@ reads the message at its next step. The real answer of the turn then answers the
 prompt follows, the cancel goes to the adapter when the 300 ms are over, so Stop still stops the
 turn, 300 ms later. A turn that has ended by then gets the message as an ordinary prompt.
 
-It needs an adapter that says it supports steering (0.99 does) and does nothing otherwise. Zed
-queues a message that you send while Claude works until the turn ends, unless you send it with "Send
-Now": only that interrupt is changed.
+It needs an adapter that says it supports steering (0.99 and later do) and does nothing otherwise.
+Zed queues a message that you send while Claude works until the turn ends, unless you send it with
+"Send Now": only that interrupt is changed.

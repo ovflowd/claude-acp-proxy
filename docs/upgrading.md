@@ -55,11 +55,13 @@ editor:
 
 ## Compatibility
 
-- **Adapter:** pinned to `0.99.1` in [`package.json`](../package.json). Its history and per-thread
-  settings were also checked against `0.93.0`.
+- **Adapter:** pinned to `0.117.1` in [`package.json`](../package.json). Its history and per-thread
+  settings were also checked against `0.93.0` and `0.99.1`.
 - **Platforms:** CI runs Node 22, 24 and 26 on Linux and macOS. Windows is untested.
-- **Ultracode and fast mode:** the adapter offers them as options from `0.99`. Zed shows them as
-  toggles. An older adapter has no Ultracode option.
+- **Ultracode and fast mode:** the adapter offers them as options from `0.99`. Zed 1.31 and later
+  shows a boolean option in the toolbar only in the `speed` category, which fast mode has from
+  `0.117`: before that both are under Agent Options, the filter icon. Ultracode is always there.
+  An older adapter has no Ultracode option.
 - **Editors:** developed with Zed. The proxy speaks plain ACP over stdio, so another editor should
   work, but only Zed has been tried.
 - **What it depends on:** the shim relies on two things that are not public API: the
