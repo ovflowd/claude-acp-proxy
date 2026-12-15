@@ -8,8 +8,11 @@ import { resolveAdapter } from "../src/proxy.mjs";
 
 export const root = fileURLToPath(new URL("..", import.meta.url));
 
-/** The options of a test that runs the real adapter: it is skipped when the adapter is not installed. */
-export const needsAdapter = { skip: resolveAdapter() ? false : "run `npm ci` first" };
+/**
+ * The options of a test that runs the real adapter: it is skipped when the adapter is not installed, except in CI,
+ * where a skip would hide an adapter that the proxy can no longer find.
+ */
+export const needsAdapter = { skip: resolveAdapter() || process.env.CI ? false : "run `npm ci` first" };
 
 /** @type {string[]} */
 const directories = [];

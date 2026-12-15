@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 
@@ -22,7 +22,9 @@ import { Steering } from "./steering.mjs";
  *   to send to the editor, or undefined when a part of the proxy took it.
  */
 
-const ADAPTER = "@agentclientprotocol/claude-agent-acp/dist/index.js";
+// Only the manifest: from 0.117 the adapter exports no other subpath, so its entry point is found through its bin.
+const ADAPTER_MANIFEST = "@agentclientprotocol/claude-agent-acp/package.json";
+const ADAPTER_BIN = "claude-agent-acp";
 const SDK_HOOK = new URL("./sdk/register.mjs", import.meta.url).href;
 // The adapter's last lines can still be in the pipe when it exits.
 const EXIT_GRACE_MS = 2000;
@@ -31,11 +33,14 @@ const EXIT_GRACE_MS = 2000;
 export function resolveAdapter() {
   let path;
   try {
-    path = fileURLToPath(import.meta.resolve(ADAPTER));
+    const manifest = import.meta.resolve(ADAPTER_MANIFEST);
+    const bin = JSON.parse(readFileSync(new URL(manifest), "utf8")).bin;
+    const entry = typeof bin === "string" ? bin : bin?.[ADAPTER_BIN];
+    if (typeof entry !== "string") return undefined;
+    path = fileURLToPath(new URL(entry, manifest));
   } catch {
     return undefined;
   }
-  // A subpath export resolves whether or not the file is there.
   return existsSync(path) ? path : undefined;
 }
 
