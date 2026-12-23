@@ -26,9 +26,9 @@
     "@agentclientprotocol/claude-agent-acp": "0.99.1"
   },
   "devDependencies": {
-    "@types/node": "22.20.5",
-    "oxfmt": "0.77.0",
-    "oxlint": "1.92.0",
-    "typescript": "7.0.2"
+    "@types/node": "22.20.8",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "typescript": "7.1.2"
   }
 }
